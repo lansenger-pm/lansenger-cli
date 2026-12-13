@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.19.0] - 2026-12-13
+
+### Added
+
+- `feedback add|list|resolve` 本地反馈三态闭环（pending/done/rejected/deferred），默认落盘 `~/.config/lansenger/feedback.jsonl`（目录 0700 / 文件 0600），支持 `--json`、pending 文本防重、旧事件归并和损坏行统计。
+- 反馈正文、作者、上下文和 resolution note 统一拒绝明显 token/password/sessionId/私钥形态，避免本地建议文件混入凭证。
+
+### Fixed
+
+- `feedback resolve` 改为追加状态事件，避免整文件重写覆盖并发新增建议。
+
 ## [0.18.0] - 2026-10-30
 
 ### Added

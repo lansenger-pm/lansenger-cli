@@ -26,6 +26,7 @@
 | 单测 | `uv run --extra dev pytest -q` | ✅ 可用（92 passed；**uv 必须带 `--extra dev`**） |
 | 构建 | `uv build` | ✅ 可用 |
 | 本地跑 CLI | `uv run lansenger --help` / `uv run lansenger <group> <cmd>` | ✅ 可用（无凭证命令可直接跑） |
+| 本地反馈闭环 | `uv run lansenger feedback add/list/resolve` | ✅ 可用（不触 API；`~/.config/lansenger/feedback.jsonl` 0600） |
 | pip 安装 | `pip install -e ".[dev]"` | ⚠️ 受限可用（CI 同款命令；本地未实测） |
 | 类型检查 | mypy/pyright | 🚫 未配置（接入=演进项，勿臆造命令） |
 

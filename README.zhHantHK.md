@@ -93,6 +93,7 @@ lansenger health check
 | `streaming` | 串流訊息（AI 場景） | `create`, `fetch` |
 | `chat` | 會話與訊息記錄 | `list`, `messages` |
 | `health` | 連線健康檢查 | `check` |
+| `feedback` | 本機回饋閉環（不呼叫 API） | `add`, `list`, `resolve` |
 
 ## 常用範例
 
@@ -373,6 +374,16 @@ lansenger --as staff_001 recording templates --page 1 --page-size 20
 機器可讀輸出使用全域 `--json/-j`（放在子命令之前）。
 
 示例用全域 `--as <staff_id>` 從憑證儲存取該員工的 `user_token`；external 模式改用全域 `--app-token` / `--user-token` 顯式傳入。
+
+## 回饋閉環
+
+```bash
+lansenger feedback add "group info 建議支援 --json" --by agent
+lansenger --json feedback list --status pending
+lansenger feedback resolve fb-261029-a1b2c3 --status done --note "已發佈"
+```
+
+回饋僅寫入本機 `~/.config/lansenger/feedback.jsonl`（目錄 `0700` / 檔案 `0600`），狀態為 `pending|done|rejected|deferred`；相同 pending 文字會防重，明顯憑證內容會拒絕寫入。
 
 ## 全域選項
 

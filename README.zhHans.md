@@ -93,6 +93,7 @@ lansenger health check
 | `streaming` | 流式消息（AI 场景） | `create`, `fetch` |
 | `chat` | 会话与消息记录 | `list`, `messages` |
 | `health` | 连接健康检查 | `check` |
+| `feedback` | 本地反馈闭环（不调 API） | `add`, `list`, `resolve` |
 
 ## 常用示例
 
@@ -401,6 +402,16 @@ lansenger --as staff_001 recording templates --page 1 --page-size 20
 机器可读输出使用全局 `--json/-j`（放在子命令之前）。
 
 示例用全局 `--as <staff_id>` 从凭证存储取该员工的 `user_token`；external 模式改用全局 `--app-token` / `--user-token` 显式传入。
+
+## 反馈闭环
+
+```bash
+lansenger feedback add "group info 建议支持 --json" --by agent
+lansenger --json feedback list --status pending
+lansenger feedback resolve fb-261029-a1b2c3 --status done --note "已发布"
+```
+
+反馈仅落本地 `~/.config/lansenger/feedback.jsonl`（目录 `0700` / 文件 `0600`），状态为 `pending|done|rejected|deferred`；相同 pending 文本防重，明显凭证形态拒绝写入。
 
 ## 全局选项
 

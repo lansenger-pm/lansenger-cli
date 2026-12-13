@@ -94,6 +94,7 @@ lansenger health check
 | `streaming` | Streaming messages (AI) | `create`, `fetch` |
 | `chat` | Conversations & messages | `list`, `messages` |
 | `health` | Connection health check | `check` |
+| `feedback` | Local feedback triage (no API call) | `add`, `list`, `resolve` |
 
 ## Common Examples
 
@@ -407,6 +408,16 @@ quota and cannot be undone. Without `--yes` they print a structured preview and 
 (before the subcommand) for machine-readable output.
 
 The examples use the global `--as <staff_id>` option to load that staff member's `user_token` from the credential store; in external mode, pass the global `--app-token` / `--user-token` instead.
+
+## Feedback
+
+```bash
+lansenger feedback add "add a --json flag to group info" --by agent --context "group info"
+lansenger --json feedback list --status pending
+lansenger feedback resolve fb-261029-a1b2c3 --status done --note "shipped"
+```
+
+Feedback is local-only and stored at `~/.config/lansenger/feedback.jsonl` (directory `0700`, file `0600`). Status is one of `pending`, `done`, `rejected`, or `deferred`; pending duplicate text is skipped. Obvious credentials are rejected before writing.
 
 ## Global Options
 
