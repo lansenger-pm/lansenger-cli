@@ -93,6 +93,7 @@ lansenger health check
 | `streaming` | Messages en streaming (IA) | `create`, `fetch` |
 | `chat` | Conversations et messages | `list`, `messages` |
 | `health` | Vérification de connexion | `check` |
+| `feedback` | Traitement local des retours (sans API) | `add`, `list`, `resolve` |
 
 ## Exemples courants
 
@@ -408,6 +409,16 @@ structuré et sortent avec le code 10. `--dry-run` permet de répéter la requê
 La sortie lisible par machine utilise l'option globale `--json/-j` (avant la sous-commande).
 
 Les exemples utilisent l'option globale `--as <staff_id>` pour charger le `user_token` de cet employé depuis le stockage des identifiants ; en mode external, passez plutôt les options globales `--app-token` / `--user-token`.
+
+## Retours
+
+```bash
+lansenger feedback add "ajouter --json à group info" --by agent
+lansenger --json feedback list --status pending
+lansenger feedback resolve fb-261029-a1b2c3 --status done --note "livré"
+```
+
+Les retours restent locaux dans `~/.config/lansenger/feedback.jsonl` (dossier `0700`, fichier `0600`). Le statut vaut `pending`, `done`, `rejected` ou `deferred` ; les doublons pending sont ignorés et les identifiants manifestes sont refusés.
 
 ## Options globales
 
